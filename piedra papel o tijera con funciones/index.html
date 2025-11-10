@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piedra, Papel o Tijeras</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      background: #0078ff;
+      color: white;
+      padding: 15px;
+      margin: 0;
+    }
+
+    .game {
+      margin-top: 30px;
+    }
+
+    .choices {
+      margin: 20px;
+    }
+
+    button {
+      font-size: 1.5rem;
+      margin: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #0078ff;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+
+    .scoreboard {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      background: #e3e9ff;
+      padding: 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    #result {
+      font-size: 1.4rem;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    #reset {
+      background: #999;
+    }
+
+    #reset:hover {
+      background: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✊ Piedra, ✋ Papel o ✌️ Tijeras</h1>
+
+  <div class="game">
+    <div class="choices">
+      <button id="rock">✊ Piedra</button>
+      <button id="paper">✋ Papel</button>
+      <button id="scissors">✌️ Tijeras</button>
+    </div>
+
+    <div id="result">¡Haz tu elección!</div>
+
+    <div class="scoreboard">
+      🧍 Jugador: <span id="player-score">0</span> |
+      💻 Computadora: <span id="computer-score">0</span>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button id="reset">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <script>
+    const playerScoreDisplay = document.getElementById("player-score");
+    const computerScoreDisplay = document.getElementById("computer-score");
+    const resultDisplay = document.getElementById("result");
+
+    let playerScore = 0;
+    let computerScore = 0;
+
+    const choices = ["Piedra", "Papel", "Tijeras"];
+
+    document.getElementById("rock").addEventListener("click", () => play("Piedra"));
+    document.getElementById("paper").addEventListener("click", () => play("Papel"));
+    document.getElementById("scissors").addEventListener("click", () => play("Tijeras"));
+    document.getElementById("reset").addEventListener("click", resetGame);
+
+    function play(playerChoice) {
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+
+      if (playerChoice === computerChoice) {
+        result = "🤝 ¡Empate!";
+      } else if (
+        (playerChoice === "Piedra" && computerChoice === "Tijeras") ||
+        (playerChoice === "Papel" && computerChoice === "Piedra") ||
+        (playerChoice === "Tijeras" && computerChoice === "Papel")
+      ) {
+        playerScore++;
+        result = `🎉 ¡Ganaste! ${playerChoice} vence a ${computerChoice}.`;
+      } else {
+        computerScore++;
+        result = `😢 ¡Perdiste! ${computerChoice} vence a ${playerChoice}.`;
+      }
+
+      playerScoreDisplay.textContent = playerScore;
+      computerScoreDisplay.textContent = computerScore;
+      resultDisplay.textContent = result;
+    }
+
+    function resetGame() {
+      playerScore = 0;
+      computerScore = 0;
+      playerScoreDisplay.textContent = "0";
+      computerScoreDisplay.textContent = "0";
+      resultDisplay.textContent = "¡Haz tu elección!";
+    }
+  </script>
+
+</body>
+</html>
